@@ -151,6 +151,7 @@ a.card:hover .play{transform:scale(1.1)}
 .todo{display:inline-block;font:12px ui-monospace,Menlo,monospace;color:var(--warn);border:1px dashed rgba(240,198,116,.5);border-radius:7px;padding:3px 10px;margin:10px 0 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));margin:26px 0 6px;box-shadow:0 0 40px rgba(56,182,255,.1)}
 .stats div{padding:22px 24px;border-right:1px solid var(--line)}
+.src{display:inline-block;font:12px ui-monospace,Menlo,monospace;color:var(--mute);margin:10px 0 0}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font:700 clamp(24px,4vw,38px)/1.1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--acc);text-shadow:0 0 22px rgba(56,182,255,.55)}
 .stats span{font-size:13px;color:var(--mute)}
@@ -216,7 +217,7 @@ footer a.fl:hover{color:var(--acc)}
 const SITE = {
   name: "Tech With TJ",
   tagline: "Cybersecurity, homelabs, and IT support, explained step by step.",
-  channelUrl: "https://www.youtube.com/@TechWithTJ",   // <- put your real channel link
+  channelUrl: "https://www.youtube.com/@tech_with_tj",
   email: "techwithtj1@gmail.com"
 };
 
@@ -225,16 +226,11 @@ const SITE = {
 const SPONSOR = {
   pitch: "Reach people who build, secure, and buy the tech. My audience watches to learn, then acts on what they see.",
   responseTime: "Replies within 24h",
-  stats: { subscribers: "125K+", avgViews: "48K", engagement: "6.2%" },   // TODO: real numbers
-  integrations: [   // TODO: replace with real past sponsors
-    { brand: "Brand Name", title: "Video title goes here", format: "60s Mid-Roll + Pinned Link",  result: "00K", label: "views" },
-    { brand: "Brand Name", title: "Video title goes here", format: "Dedicated Deep-Dive Video",   result: "00K", label: "views" },
-    { brand: "Brand Name", title: "Video title goes here", format: "Short + Cross-Post",          result: "00K", label: "views" }
-  ],
-  audience: {   // TODO: replace with real percentages
-    "Age":              [ ["18–24",34], ["25–34",41], ["35–44",16], ["45+",9] ],
-    "Top countries":    [ ["United States",62], ["United Kingdom",9], ["Canada",7], ["Other",22] ],
-    "Viewer interests": [ ["Cybersecurity & certs",71], ["Homelab & self-hosting",58], ["PC & hardware",44], ["Career & study tools",39] ]
+  stats: { subscribers: "409", avgViews: "7.9K", engagement: "51%" },   // real: YouTube Studio via vidIQ, 28 days to Dec 19, 2026
+  integrations: [],   // add past sponsors here: { brand, title, format, result, label }. Empty = shows a "first sponsor" card.
+  audience: {   // real: YouTube Studio via vidIQ, 28 days to Dec 19, 2026 (share of viewers / of country-attributed views)
+    "Age":           [ ["25–34",55.6], ["35–44",35.5], ["45–54",8.9] ],
+    "Top countries": [ ["United States",86], ["United Kingdom",5], ["Germany",3], ["Canada",2], ["Other",4] ]
   },
   formats: [   // add rate: "From $X" to any format to show a price
     { name: "Dedicated Deep-Dive Video", length: "8–15 min", rate: "",
@@ -418,20 +414,21 @@ function sponsorship(){
     <section class="hero" style="grid-template-columns:1fr;padding-bottom:0"><div><div class="eyebrow"><i></i>Media kit</div><h1>Partner with <span>Tech With TJ</span></h1><p>${esc(S.pitch)}</p></div></section>
     <div class="stats">
       <div><b>${esc(S.stats.subscribers)}</b><span>Subscribers</span></div>
-      <div><b>${esc(S.stats.avgViews)}</b><span>Avg. 30-day views</span></div>
-      <div><b>${esc(S.stats.engagement)}</b><span>Engagement rate</span></div>
+      <div><b>${esc(S.stats.avgViews)}</b><span>Views, last 28 days</span></div>
+      <div><b>${esc(S.stats.engagement)}</b><span>Engaged-view rate</span></div>
     </div>
-    <span class="todo">Placeholder stats: replace in the SPONSOR section of index.html</span>
+    <span class="src">Source: YouTube Studio analytics, 28 days to Dec 19, 2026. Subscribers as of today.</span>
 
-    <h2 class="sec">Past brand integrations</h2>
-    <div class="spon-grid">${S.integrations.map(i=>`<div class="card"><div class="body">
+    <h2 class="sec">Brand integrations</h2>
+    <div class="spon-grid">${S.integrations.length ? S.integrations.map(i=>`<div class="card"><div class="body">
       <span class="brand">${esc(i.brand)}</span><h3>${esc(i.title)}</h3><span class="fmt">${esc(i.format)}</span>
-      <div class="result"><span>${esc(i.label)}</span><b>${esc(i.result)}</b></div></div></div>`).join('')}</div>
-    <span class="todo">Placeholder cards: add real brands and results</span>
+      <div class="result"><span>${esc(i.label)}</span><b>${esc(i.result)}</b></div></div></div>`).join('') : `<div class="card"><div class="body">
+      <span class="brand">Open slot</span><h3>Be the first featured brand</h3><span class="fmt">Early partners get the most attention and a custom-built integration.</span>
+      <div class="result"><span>Let's talk</span><a href="#contact" class="fmt">Get in touch →</a></div></div></div>`}</div>
 
     <h2 class="sec">Audience</h2>
     <div class="spon-grid">${Object.entries(S.audience).map(([k,rows])=>`<div class="panel"><h3>${esc(k)}</h3>${bars(rows)}</div>`).join('')}</div>
-    <span class="todo">Placeholder percentages: replace with YouTube Studio data</span>
+    <span class="src">Source: YouTube Studio analytics, same 28 days. Country shares are of views YouTube attributes to a country.</span>
 
     <h2 class="sec">Sponsorship formats</h2>
     <div class="spon-grid">${S.formats.map(f=>`<div class="card tier"><div class="body">
