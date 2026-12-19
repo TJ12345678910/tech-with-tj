@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech With TJ</title>
+<meta name="claude:search" content="A dark, techy personal website for a YouTube creator: a video library with written blog posts attached to each video, an about section, a sponsorship tab with a media kit for brands, and contact links. Browse videos, read a post beside its video, or see sponsorship formats. Resembles a developer blog or creator hub.">
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#1f2a38;--text:#e6edf3;--mute:#8b9bb0;--acc:#38e8a6;--acc2:#4aa8ff;--gold:#e2b96f}
+@media (prefers-color-scheme:light){:root{--bg:#f5f8fb;--panel:#fff;--line:#dbe4ee;--text:#0f1722;--mute:#586a80;--acc:#00946a;--acc2:#1b6fd1;--gold:#a56d00}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:700 18px ui-monospace,Menlo,Consolas,monospace;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--text);background:var(--panel)}
+@media (max-width:560px){.logo{font-size:15px}nav a{padding:6px 7px;font-size:13px}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#home">&gt; tech<b>with</b>tj_</a>
+  <nav id="nav"><a href="#home" data-r="home">Home</a><a href="#videos" data-r="videos">Videos</a><a href="#about" data-r="about">About</a><a href="#sponsorship" data-r="sponsorship">Sponsorship</a><a href="#contact" data-r="contact">Contact</a></nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:80px;padding:28px 0;color:var(--mute);font-size:14px}
+.hero{padding:72px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mute);max-width:560px;font-size:18px;margin:0 0 24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--acc);color:#04120c;font:600 16px system-ui,sans-serif;text-decoration:none;margin:0 10px 10px 0;border:1px solid var(--acc);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+h2.sec{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);text-transform:uppercase;letter-spacing:.12em;margin:56px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text);display:block;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#12303a,#0e1b2b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:flex;align-items:center;justify-content:center;position:relative;color:#fff}
+.card .body{padding:14px 16px 18px}
+.meta{font-size:13px;color:var(--mute)}
+.card h3{margin:4px 0 6px;font-size:18px;line-height:1.3}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:8px 6px 0 0;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:inherit;font-size:14px;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+.filters button.on{color:#04120c;background:var(--acc);border-color:var(--acc)}
+.post{max-width:740px;margin:40px auto 0}
+.post h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 18px;letter-spacing:-.01em}
+.player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin:20px 0 28px;position:relative;border:1px solid var(--line)}
+.player iframe,.player .thumb{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player button.go{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.watch{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;padding:5px 11px;border-radius:6px;text-decoration:none}
+.prose h2{margin:34px 0 8px;font-size:24px}
+.prose p,.prose li{font-size:17px}
+.prose code{background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.9em}
+.prose pre{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:10px;overflow:auto}
+.prose pre code{border:0;padding:0;background:none}
+.back{color:var(--mute);text-decoration:none;font-size:14px}
+.about{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px}
+.about p{margin:0}
+.empty{color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+
+/* sponsorship tab */
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.todo{display:inline-block;font:12px ui-monospace,Menlo,monospace;color:var(--gold);border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:6px;padding:2px 9px;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:8px 0 6px}
+.stats div{padding:16px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:600 clamp(20px,3.4vw,30px) ui-monospace,Menlo,monospace}
+.stats span{font-size:13px;color:var(--mute)}
+.spon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.brand{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fmt{font:13px ui-monospace,Menlo,monospace}
+.result{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute)}
+.result b{font:600 20px ui-monospace,Menlo,monospace;color:var(--text)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{margin:0 0 16px;font-size:17px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-bottom:14px;font-size:14px}
+.bar .pct{color:var(--mute);font-family:ui-monospace,Menlo,monospace}
+.bar .track{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .fill{display:block;height:100%;width:calc(var(--v)*1%);background:var(--acc);border-radius:99px}
+.tier ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.tier .len{font:12px ui-monospace,Menlo,monospace;color:var(--gold)}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,40px)}
+.contact h3{margin:0 0 8px;font-size:26px}
+.contact p{color:var(--mute);margin:0 0 16px}
+.email-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:500 14px ui-monospace,Menlo,monospace;word-break:break-all;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<footer><div class="wrap">© <span id="yr"></span> Tech With TJ · Built with plain HTML, hosted free.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ EDIT THIS SECTION TO ADD CONTENT ============
+   To add a video + blog post: copy one block in POSTS, paste it at the TOP,
+   and change the fields. "video" is the part after v= in the YouTube link
+   (youtube.com/watch?v=THIS_PART). Leave video as "" if there isn't one yet.
+   Body supports: ## headings, - bullet lists, ``` code blocks, `inline code`,
+   **bold**, and [links](https://example.com). Date format: "December 18, 2026". */
+const SITE = {
+  name: "Tech With TJ",
+  tagline: "Cybersecurity, homelabs, and IT support, explained step by step.",
+  channelUrl: "https://www.youtube.com/@TechWithTJ",   // <- put your real channel link
+  email: "techwithtj1@gmail.com"
+};
+
+/* ---- SPONSORSHIP TAB: everything on the Sponsorship page lives here ----
+   Every number is a PLACEHOLDER.  TODO: replace with real YouTube Studio analytics */
+const SPONSOR = {
+  pitch: "Reach people who build, secure, and buy the tech. My audience watches to learn, then acts on what they see.",
+  responseTime: "Replies within 24h",
+  stats: { subscribers: "125K+", avgViews: "48K", engagement: "6.2%" },   // TODO: real numbers
+  integrations: [   // TODO: replace with real past sponsors
+    { brand: "Brand Name", title: "Video title goes here", format: "60s Mid-Roll + Pinned Link",  result: "00K", label: "views" },
+    { brand: "Brand Name", title: "Video title goes here", format: "Dedicated Deep-Dive Video",   result: "00K", label: "views" },
+    { brand: "Brand Name", title: "Video title goes here", format: "Short + Cross-Post",          result: "00K", label: "views" }
+  ],
+  audience: {   // TODO: replace with real percentages
+    "Age":              [ ["18–24",34], ["25–34",41], ["35–44",16], ["45+",9] ],
+    "Top countries":    [ ["United States",62], ["United Kingdom",9], ["Canada",7], ["Other",22] ],
+    "Viewer interests": [ ["Cybersecurity & certs",71], ["Homelab & self-hosting",58], ["PC & hardware",44], ["Career & study tools",39] ]
+  },
+  formats: [   // add rate: "From $X" to any format to show a price
+    { name: "Dedicated Deep-Dive Video", length: "8–15 min", rate: "",
+      points: ["Full video built around your product", "Hands-on walkthrough with honest takeaways", "Pinned link + description CTA"] },
+    { name: "60–90s Mid-Roll Integration", length: "60–90 sec", rate: "",
+      points: ["Native read inside a relevant video", "Demo footage of your product", "Pinned link + description CTA"] },
+    { name: "YouTube Short + Cross-Post", length: "up to 60 sec", rate: "",
+      points: ["Vertical Short on the channel", "Cross-posted to other platforms", "Fast turnaround"] }
+  ]
+};
+
+const POSTS = [
+  {
+    slug: "welcome-to-the-site",
+    title: "Welcome to the Tech With TJ site",
+    date: "December 18, 2026",
+    video: "",
+    tags: ["Announcement"],
+    summary: "Where every video gets a full written walkthrough you can follow along with.",
+    body: `Sample post: replace or delete me!
+
+## What this site is
+Every video I make gets a blog post here with the steps, commands, and links, so you don't have to keep pausing the video.
+
+## How to add your own
+- Open \`index.html\` and find the \`POSTS\` list
+- Copy a post block, paste it at the top, and change the text
+- Put your YouTube video ID in \`video\`
+
+\`\`\`
+video: "dQw4w9WgXcQ"
+\`\`\`
+
+Save, upload, done.`
+  },
+  {
+    slug: "example-homelab-walkthrough",
+    title: "Example: Setting up a homelab service",
+    date: "December 17, 2026",
+    video: "",
+    tags: ["Homelab", "Tutorial"],
+    summary: "A template for a step-by-step tutorial post. Swap in your real project.",
+    body: `Sample post: replace me with a real tutorial.
+
+## Before you start
+- What you need
+- How long it takes
+
+## Steps
+1. First step
+2. Second step
+3. Third step
+
+## My thoughts
+Finish each post with your own take. That's what makes it yours.`
+  }
+];
+/* ============ END EDIT SECTION ============ */
+
+const $app = document.getElementById('app');
+document.getElementById('yr').textContent = new Date().getFullYear();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>')
+       .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${t}</a>`);
+  return s;
+}
+function md(src){
+  const lines = src.split('\n'); let out = '', list = null, code = false, buf = [];
+  const close = () => { if(list){ out += `</${list}>`; list = null; } };
+  for(const l of lines){
+    if(l.trim().startsWith('```')){ if(code){ out += `<pre><code>${esc(buf.join('\n'))}</code></pre>`; buf=[]; code=false; } else { close(); code=true; } continue; }
+    if(code){ buf.push(l); continue; }
+    let m;
+    if((m = l.match(/^##\s+(.*)/))){ close(); out += `<h2>${inline(m[1])}</h2>`; }
+    else if((m = l.match(/^[-*]\s+(.*)/))){ if(list!=='ul'){ close(); out += '<ul>'; list='ul'; } out += `<li>${inline(m[1])}</li>`; }
+    else if((m = l.match(/^\d+\.\s+(.*)/))){ if(list!=='ol'){ close(); out += '<ol>'; list='ol'; } out += `<li>${inline(m[1])}</li>`; }
+    else if(l.trim()===''){ close(); }
+    else { close(); out += `<p>${inline(l)}</p>`; }
+  }
+  close(); return out;
+}
+
+const ytThumb = id => id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : '';
+const playIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+
+let toastT;
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2200); }
+async function copyEmail(){
+  try { await navigator.clipboard.writeText(SITE.email); toast('Email copied: ' + SITE.email); }
+  catch(e){ toast('Select and copy the email shown on the page'); }
+}
+
+function cardHTML(p){
+  const img = p.video ? `<img src="${ytThumb(p.video)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return `<a class="card" href="#post-${esc(p.slug)}">
+    <div class="thumb">${img}<span class="play">${playIcon}</span></div>
+    <div class="body"><div class="meta">${esc(p.date)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+    ${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></a>`;
+}
+
+function home(){
+  const latest = POSTS.slice(0,3);
+  $app.innerHTML = `<div class="wrap">
+    <section class="hero"><h1>Learn tech by <span>watching</span> and <span>reading</span>.</h1>
+      <p>${esc(SITE.tagline)}</p>
+      <a class="btn" href="${safeUrl(SITE.channelUrl)}" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="btn ghost" href="#videos">Browse all posts</a></section>
+    <h2 class="sec">Latest</h2><div class="grid">${latest.map(cardHTML).join('')}</div>
+  </div>`;
+}
+
+function videos(){
+  const tags = [...new Set(POSTS.flatMap(p=>p.tags||[]))];
+  $app.innerHTML = `<div class="wrap"><h2 class="sec">All videos &amp; posts</h2>
+    <div class="filters" id="f"><button class="on" data-t="">All</button>${tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <div class="grid" id="g"></div></div>`;
+  const g = document.getElementById('g');
+  const draw = t => { const l = POSTS.filter(p=>!t||(p.tags||[]).includes(t)); g.innerHTML = l.length ? l.map(cardHTML).join('') : '<div class="empty">Nothing here yet.</div>'; };
+  draw('');
+  document.getElementById('f').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b)); draw(b.dataset.t);
+  });
+}
+
+function post(slug){
+  const p = POSTS.find(x=>x.slug===slug);
+  if(!p){ $app.innerHTML = '<div class="wrap"><div class="empty" style="margin-top:40px">Post not found. <a href="#videos">Back to all posts</a></div></div>'; return; }
+  const yt = p.video ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.video)}` : '';
+  const player = p.video ? `<div class="player" id="pl"><div class="thumb"><img src="${ytThumb(p.video)}" alt="" onerror="this.remove()"></div>
+      <button class="go" aria-label="Play video"><span class="play">${playIcon}</span></button>
+      <a class="watch" href="${yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>` : '';
+  $app.innerHTML = `<div class="wrap"><article class="post">
+    <a class="back" href="#videos">← All posts</a>
+    <div class="meta" style="margin-top:18px">${esc(p.date)} ${(p.tags||[]).map(t=>`· ${esc(t)}`).join(' ')}</div>
+    <h1>${esc(p.title)}</h1>${player}
+    <div class="prose">${md(p.body)}</div></article></div>`;
+  const go = document.querySelector('#pl .go');
+  if(go) go.addEventListener('click', () => {
+    document.getElementById('pl').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.video)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe>`;
+  });
+}
+
+function about(){
+  $app.innerHTML = `<div class="wrap"><h2 class="sec">About</h2><div class="about prose">
+    <p>Hey, I'm TJ. I'm a cybersecurity student at Austin Community College and I make videos about cybersecurity, homelabs, and IT support.</p>
+    <p>I like breaking things down into clear steps, with no jargon, so you can follow along and build it yourself. Every video has a written post here with the details.</p>
+    <p>Currently studying toward a Bachelor's in cybersecurity and working in IT in the Austin, Texas area.</p></div></div>`;
+}
+
+function sponsorship(){
+  const S = SPONSOR;
+  const bars = rows => rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><span class="pct">${Number(v)}%</span><span class="track"><span class="fill" style="--v:${Number(v)}"></span></span></div>`).join('');
+  $app.innerHTML = `<div class="wrap">
+    <section class="hero" style="padding-bottom:0"><h1>Partner with <span>Tech With TJ</span></h1><p>${esc(S.pitch)}</p></section>
+    <div class="stats">
+      <div><b>${esc(S.stats.subscribers)}</b><span>Subscribers</span></div>
+      <div><b>${esc(S.stats.avgViews)}</b><span>Avg. 30-day views</span></div>
+      <div><b>${esc(S.stats.engagement)}</b><span>Engagement rate</span></div>
+    </div>
+    <span class="todo">Placeholder stats: replace in the SPONSOR section of index.html</span>
+
+    <h2 class="sec">Past brand integrations</h2>
+    <div class="spon-grid">${S.integrations.map(i=>`<div class="card"><div class="body">
+      <span class="brand">${esc(i.brand)}</span><h3>${esc(i.title)}</h3><span class="fmt">${esc(i.format)}</span>
+      <div class="result"><span>${esc(i.label)}</span><b>${esc(i.result)}</b></div></div></div>`).join('')}</div>
+    <span class="todo">Placeholder cards: add real brands and results</span>
+
+    <h2 class="sec">Audience</h2>
+    <div class="spon-grid">${Object.entries(S.audience).map(([k,rows])=>`<div class="panel"><h3>${esc(k)}</h3>${bars(rows)}</div>`).join('')}</div>
+    <span class="todo">Placeholder percentages: replace with YouTube Studio data</span>
+
+    <h2 class="sec">Sponsorship formats</h2>
+    <div class="spon-grid">${S.formats.map(f=>`<div class="card tier"><div class="body">
+      <span class="len">${esc(f.length)}${f.rate ? ' · ' + esc(f.rate) : ''}</span><h3>${esc(f.name)}</h3>
+      <ul>${f.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('')}</div>
+
+    <h2 class="sec">Book a sponsorship</h2>
+    <div class="contact"><h3>Let's plan your integration.</h3>
+      <p>Send a short note with your product, goal, and timeline. ${esc(S.responseTime)}.</p>
+      <div class="email-box">${esc(SITE.email)}</div>
+      <button class="btn" type="button" id="copy">Copy Booking Email</button>
+      <a class="btn ghost" href="${safeUrl(SITE.channelUrl)}" target="_blank" rel="noopener">YouTube channel ↗</a></div>
+  </div>`;
+  document.getElementById('copy').addEventListener('click', copyEmail);
+}
+
+function contact(){
+  $app.innerHTML = `<div class="wrap"><h2 class="sec">Contact</h2><div class="about prose">
+    <p>Questions, video ideas, or just want to say hi? Email me at <strong>${esc(SITE.email)}</strong>.</p>
+    <p>Looking to sponsor a video? Check the <a href="#sponsorship">Sponsorship</a> tab.</p>
+    <p><a class="btn" href="${safeUrl(SITE.channelUrl)}" target="_blank" rel="noopener">YouTube channel</a></p></div></div>`;
+}
+
+function route(){
+  const h = (location.hash || '#home').slice(1);
+  window.scrollTo(0,0);
+  let r = 'home';
+  if(h.startsWith('post-')){ post(h.slice(5)); r = 'videos'; }
+  else if(h==='videos'){ videos(); r = 'videos'; }
+  else if(h==='about'){ about(); r = 'about'; }
+  else if(h==='sponsorship'){ sponsorship(); r = 'sponsorship'; }
+  else if(h==='contact'){ contact(); r = 'contact'; }
+  else home();
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+}
+addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
