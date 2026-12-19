@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech With TJ</title>
-<meta name="description" content="Cybersecurity, homelabs, and IT support, explained step by step. Videos with a full written walkthrough for every one.">
+<meta name="description" content="Hands-on tech: PC builds, homelab gear, desk setups, and honest reviews of the tools I actually use.">
 <meta name="theme-color" content="#050709">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Tech With TJ">
-<meta property="og:description" content="Cybersecurity, homelabs, and IT support, explained step by step.">
+<meta property="og:description" content="PC builds, homelab gear, desk setups, and honest reviews of the tools I actually use.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -189,6 +189,25 @@ footer a.fl:hover{color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--panel2);color:var(--text);border:1px solid var(--acc);box-shadow:0 0 26px rgba(56,182,255,.35);padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* videos */
+.thumb .badge{position:absolute;z-index:2;font:600 11.5px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:6px;background:rgba(5,7,9,.82);color:var(--text);border:1px solid var(--line)}
+.thumb .badge.dur{right:8px;bottom:8px}
+.thumb .badge.short{left:8px;top:8px;color:var(--ink);background:var(--acc);border-color:var(--acc);font-weight:700;letter-spacing:.03em}
+.card h3{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.toolbar .filters{margin:0}
+.filters button i{font-style:normal;opacity:.6;margin-left:4px;font-size:12px}
+.search{flex:1 1 220px;max-width:340px;background:rgba(10,17,25,.8);border:1px solid var(--line2);border-radius:11px;padding:10px 14px;color:var(--text);font:15px system-ui,sans-serif}
+.search::placeholder{color:var(--mute)}
+.search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,182,255,.2)}
+.more{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px}
+.more .btn{margin:0}
+h3.sub{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.heroStats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;color:var(--mute);font-size:14px}
+.heroStats b{color:var(--acc);font:700 18px ui-monospace,Menlo,monospace;margin-right:5px;text-shadow:0 0 14px rgba(56,182,255,.5)}
+.player.vertical{aspect-ratio:9/16;max-width:360px;margin-left:auto;margin-right:auto}
+.player.vertical .thumb img.yt{object-fit:cover}
+
 /* entrance */
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -209,6 +228,195 @@ footer a.fl:hover{color:var(--acc)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Real video list from YouTube Studio via vidIQ, fetched Dec 19, 2026 (newest first).
+   Row: [videoId, title, date, type (L = long-form, S = Short), duration, views] */
+const VIDEOS = [
+  ["WGTWGapJoQs", "I Bought a Used Qidi Plus 4 on Facebook Marketplace!", "2026-12-17", "L", "13:44", 38],
+  ["B_9Hg8FYVns", "I Bought $5 IEMs on TikTok Shop... Are They Actually Good?", "2026-12-10", "L", "5:05", 244],
+  ["8KSvQe3jQ8o", "The Mic Arm Trick Every Small Creator Should Know", "2026-12-03", "L", "9:12", 255],
+  ["kt1Orkb17Zw", "The Insta360 Mic Pro changes everything for my videos!", "2026-11-26", "L", "18:49", 122],
+  ["XotR_a_rVCA", "I Found The Best Amazon Black Friday Deals (Don't Miss These!)", "2026-11-25", "L", "19:48", 228],
+  ["gtfmimlhh48", "I Built a PC in the Montech King 65 Pro – Here’s How It Went", "2026-11-19", "L", "31:27", 355],
+  ["2Xl1mAnvP6k", "The Ajazz Alux 68: Is It Actually Worth It?", "2026-11-12", "L", "11:20", 143],
+  ["RiMqvMrkEo0", "I Added Apollo Automation to My Home Assistant Setup", "2026-11-05", "L", "15:52", 114],
+  ["WteQIWI25C4", "Don't buy the Ajazz AK108 until you see this", "2026-10-29", "L", "9:15", 346],
+  ["hJiNeXfGpoc", "FygoOS NAS Review: Is It Actually Good?", "2026-10-22", "L", "11:25", 1059],
+  ["cLy5MZ5IqP8", "AirGradient One: Worth the hype for your smart home?", "2026-10-15", "L", "8:01", 472],
+  ["I2jg6qGxLXY", "Getting Started with Home Assistant: Part 2", "2026-10-08", "L", "10:27", 213],
+  ["j54U_-OZ1BQ", "The Best Deals I Found on Amazon Day 2", "2026-10-07", "L", "21:47", 373],
+  ["iLW94z4im9s", "I Tested Redragon's New Studio Monitors!", "2026-10-07", "L", "10:28", 646],
+  ["q4hSp11yk6Q", "Big Deals Day 2026: My Top Tech Picks You Need To See", "2026-10-07", "L", "28:54", 425],
+  ["nPlKCqZ4DDE", "How to Build a Self-Hosted Smart Home (Part 1)", "2026-10-01", "L", "5:04", 1013],
+  ["_ve4zXLa29o", "Can you get in trouble for this? S5 Max Review", "2026-09-24", "L", "8:57", 1380],
+  ["S7xt1OE0fTU", "The Best Budget Keyboard You Can Buy Right Now", "2026-09-17", "L", "14:25", 1832],
+  ["T3lmGYAxczY", "My First Year on YouTube: What I Learned", "2026-09-17", "L", "3:17", 11],
+  ["pvptQV4q0Is", "Why I switched up my home lab #homelab #networking", "2026-09-10", "S", "0:34", 52],
+  ["6Vey_SZhHs8", "Why I bought this Ethernet Switch #tech #networking #setup", "2026-09-10", "S", "0:35", 399],
+  ["Uk0O9lTgWJU", "What's inside the Binardat switch box? #unboxing #gadgets", "2026-09-10", "S", "0:41", 106],
+  ["AfhV_pTgKGE", "First Look at the Inardat Network Switch: What You Need to Know #inardat #networkswitch", "2026-09-10", "S", "0:58", 25],
+  ["BbrKGHA8oqo", "Stop buying power bricks and try this instead #tech #poe #networking", "2026-09-10", "S", "0:39", 27],
+  ["uNdOXKCzTZ0", "The one thing your network switch manual forgot to tell you #tech #networking #setup", "2026-09-10", "S", "0:47", 43],
+  ["ssDZt13KIHw", "Is This Network Switch Quiet? No Fan Noise!", "2026-09-10", "S", "0:36", 36],
+  ["pCAk0icTbhE", "PoE Power Up! See How it Powers My Raspberry Pi", "2026-09-10", "S", "1:00", 117],
+  ["GK2dTTT6pkA", "PoE On A Raspberry Pi: Does It Actually Work? #raspberrypi #poe #experiment", "2026-09-10", "S", "0:49", 172],
+  ["ggNNt8LSWp8", "Smart PoE: Power Only When You Need It!", "2026-09-10", "S", "0:39", 114],
+  ["lq297LuQS_Y", "Why I Switched To This Network Gear! tech #upgrade #homeoffice", "2026-09-10", "S", "0:40", 17],
+  ["4rtJyZv2ozQ", "Binardat 9 Port 2.5G PoE Switch Review: Worth It?", "2026-09-10", "L", "14:17", 892],
+  ["uI7dXdZ1ev8", "The Beginner’s Guide to 3D Printer Filament", "2026-09-03", "L", "8:37", 271],
+  ["-LC0jreTwZI", "Quick Setup: Light + Tripod for On-the-Go Vids!", "2026-08-31", "S", "0:31", 326],
+  ["_zQcxyEVj8E", "One Cable to Rule Them All: My USB-C Setup!", "2026-08-31", "S", "0:33", 238],
+  ["qsWksbnpA9s", "My ULTIMATE Packing for Short Tech Trips!", "2026-08-31", "S", "0:39", 524],
+  ["sWY4PbUI3C0", "Unboxing My Travel Tech Bag Essentials!", "2026-08-31", "S", "0:35", 252],
+  ["LFmcsYyHsiE", "Installing the SmallRig HawkLock Cage on My Sony a6700", "2026-08-27", "L", "9:47", 3074],
+  ["Us_B9f-E0I8", "My honest thoughts on the Artis Nova Pro Omni #tech #review #shorts", "2026-08-22", "S", "0:37", 35],
+  ["aAUy6L-Pb1U", "The most satisfying headset feature ever? #steelseries #shorts", "2026-08-22", "S", "0:57", 10],
+  ["Y39SAGZtv-U", "The hidden power of the Artis Nova Pro base #gaming #tech #setup", "2026-08-22", "S", "0:47", 14],
+  ["5-trKycYaCs", "Proof that this is the best sounding headset #audio #gaminggear #tech", "2026-08-22", "S", "1:29", 36],
+  ["jwESzYNL_WI", "Why everyone is switching to the Artis Nova Pro Omni  #tech #trending #headphones", "2026-08-22", "S", "1:33", 23],
+  ["Wn2b-meCIo0", "Everything inside the Artis Nova Pro Omni box #unboxing #artisnova #tech", "2026-08-22", "S", "0:32", 48],
+  ["q_AHpenDiiI", "3D Printed SD Card Case | Protect Your Data #3dprinting #photography #gadgets", "2026-08-22", "S", "0:43", 12],
+  ["fzJUn8rQx2M", "Cleaning supplies you need from Amazon #cleaning #amazonfinds #shorts", "2026-08-22", "S", "0:39", 26],
+  ["6aRgvaeGWks", "Protect your gear like a pro #photography #cameratips #shorts", "2026-08-22", "S", "0:53", 12],
+  ["afY8zhd13h4", "My honest thoughts on this small gadget #review #tech #gadget", "2026-08-22", "S", "1:01", 158],
+  ["F97j3XiyEGA", "Why I switched to this K&F shoulder strap #photographygear #tech #shorts", "2026-08-22", "S", "0:38", 88],
+  ["4N7BQuhqEbc", "Quick Release Camera Strap #cameragear #photography", "2026-08-22", "S", "0:45", 374],
+  ["8CJKQk2gKXA", "This is why I bought the Sony A6700 #sony #cameragear #beginner", "2026-08-22", "S", "0:55", 99],
+  ["z3WLTySIuIk", "The Sony screen flip that changed my game  #sonyalpha #vlog #techwithtj #3dprinting #podcast", "2026-08-22", "S", "0:31", 1135],
+  ["NfzhJ7OE3dI", "Sony a6700 Unboxing: Everything I Bought for My First Setup", "2026-08-20", "L", "15:38", 432],
+  ["K_NVQP3-sYE", "I Finally Got the CANVAS Upgrade for My Centauri Carbon!", "2026-08-13", "L", "20:24", 2214],
+  ["nTREE8a2yA8", "SteelSeries Finally Got It Right with These Headphones", "2026-07-30", "L", "19:08", 2253],
+  ["F9lVqk5Jldw", "Travel Tech That Doesn't Take Up Room", "2026-07-03", "L", "6:04", 69],
+  ["If6THM4RXU8", "FIFINE H18 Lite Gaming Headset Review | Budget Open Back Headset", "2026-06-11", "L", "5:29", 112],
+  ["diAa7n0CKNk", "FIFINE H18V Lite Gaming Headset Review - Open Back on a Budget", "2026-06-04", "L", "8:55", 244],
+  ["r1RfVPRey0o", "Alienware AW3225QF Review: The Best OLED Monitor Under $1000?", "2026-05-28", "L", "11:43", 3004],
+  ["fmPbT9S1qSA", "My New Room Setup Tour 2026 | Desk, Gear & Background Upgrade", "2026-05-21", "L", "4:45", 72],
+  ["hO7tBwt-x8k", "Should You Buy the Blue Yeti X in 2026?", "2026-05-14", "L", "10:36", 513],
+  ["ZOu86bmGWUA", "3-Year Elegoo Neptune 4 Plus Review | Still Worth Buying?", "2026-05-07", "L", "9:11", 4347],
+  ["Kx7N6cxrPoI", "TJ Talks Tech Is On Pause + Big Channel Changes | TechWithTJ Update", "2026-04-30", "L", "3:48", 4],
+  ["OTmuhaJ7dEE", "KTC M27P20 Pro Monitor Unboxing - First Look", "2026-04-30", "L", "15:38", 305],
+  ["PyRz0DpUyWs", "Big Price Hikes + Best Tech Deals Right Now", "2026-04-20", "L", "8:35", 36],
+  ["_vpLlYQdzms", "Tech I Regret Buying vs Tech Worth Every Penny", "2026-04-16", "L", "16:43", 134],
+  ["CJz33cnfsz8", "Nothing Smart Glasses, France Ditches Windows, Anthropic Chips & Data Center Crisis!", "2026-04-13", "L", "10:05", 44],
+  ["k4uo7C88Jss", "The Most Useful 3D Prints I've Ever Made", "2026-04-09", "L", "11:15", 163],
+  ["5oTOhI0L964", "My Ultimate Tech Desk Setup for 2026", "2026-04-06", "L", "6:48", 289],
+  ["a02W31GBWGk", "NVIDIA DLSS 5, MacBook Neo Chaos, and OpenAI's Biggest Mistake", "2026-04-02", "L", "8:57", 132],
+  ["l12BBjfbDCU", "March 2026 update", "2026-03-30", "L", "4:01", 6],
+  ["zQJZlLsGf_s", "Amazon Spring Sale 2026  Best Tech Deals You Can’t Miss!", "2026-03-26", "L", "28:06", 401],
+  ["R1EVZL2rXR4", "Fifine H19 Hands-On: Better Than Expected?", "2026-03-23", "L", "13:37", 568],
+  ["ZQ1gw_aka9o", "Make Your Old Laptop Feel Like a Mac with Pear OS", "2026-03-19", "L", "14:41", 5120],
+  ["nMpk19mnhBU", "Best Quiet Mechanical Keyboard? MX Mechanical Mini Review", "2026-03-16", "L", "7:14", 3337],
+  ["_mNjnEKgm8M", "Apple’s NEW MacBook Neo, M5 Chips, Samsung S26 & XR Glasses | TJ Talks Tech Ep 4", "2026-03-12", "L", "19:02", 44],
+  ["yFpsSwIUN6g", "Logitech MX Master 3 – Aging Like Fine Wine?", "2026-03-09", "L", "10:37", 214],
+  ["pV7K-5EEotA", "Can the Maono PD200W Replace Your Current Mic?", "2026-03-05", "L", "12:45", 48],
+  ["zGRVedxwnBA", "Logitech G915 Review – Still Worth It in 2026?", "2026-03-02", "L", "7:41", 450],
+  ["iejQbo3EimE", "I Moved My TrueNAS Build to a New Case (And You Should Too)", "2026-02-26", "L", "50:21", 391],
+  ["VsUB6ayVhl4", "February 2026 Channel Update | New Schedule + Big Changes", "2026-02-25", "L", "7:14", 20],
+  ["ul7ylbKnFGg", "I've Used The Mountain Everest Max For 4 Years – Here's The Truth", "2026-02-23", "L", "11:04", 81],
+  ["W5lc7H9VA0w", "Big Tech’s AI Bet Is Backfiring", "2026-02-19", "L", "14:54", 5],
+  ["ozeb-rbRXjQ", "Don't Buy a Keyboard Until You Watch This (GMMK Pro Review)", "2026-02-12", "L", "7:37", 245],
+  ["githU_xFKzw", "Is Apple’s Creator Studio a Smart Move for Creators?", "2026-02-12", "L", "8:09", 102],
+  ["-MhIMzm2Lqs", "My Thoughts on AI and Rising RAM Prices", "2026-02-05", "L", "8:27", 88],
+  ["6ovN2-vt3SE", "I Tested the Fanttik V10 Apex for a Week – Here’s the Truth", "2026-02-05", "L", "11:53", 442],
+  ["c9JHvo2Dgi4", "FIFINE Tank 6 Unboxing", "2026-02-01", "S", "0:57", 209],
+  ["KI-HD7-Itso", "FIFINE Tank 6 USB Test", "2026-02-01", "S", "0:40", 79],
+  ["NnuH-QFeXaw", "FIFINE Tank 6 XLR Test | How It Sounds Through an Audio Mixer", "2026-02-01", "S", "0:32", 254],
+  ["qrJTbIAFMoU", "FIFINE SC8 Unboxing", "2026-02-01", "S", "0:58", 142],
+  ["R23MYiGzabk", "Every Voice Changer Mode on the FIFINE SC8", "2026-02-01", "S", "0:29", 878],
+  ["SfELykr88ZE", "FIFINE Tank6 Review – Is This USB/XLR Mic Worth It?", "2026-01-29", "L", "8:29", 57],
+  ["SHsnn5ht0ko", "FIFINE SC8 Review | Best Audio Interface Under $80?", "2026-01-29", "L", "12:11", 96],
+  ["JC63FeHLtt4", "Tech With TJ | What's Coming Next January 2026", "2026-01-27", "L", "4:32", 15],
+  ["Do8HJ5_9PEQ", "Unboxing the Crave Phone Case", "2026-01-22", "S", "0:54", 207],
+  ["TJul2_EhHg8", "This Case Snaps Together", "2026-01-22", "S", "0:45", 1481],
+  ["fhEA35slhM0", "MagSafe Capability in Action - Crave Phone Case", "2026-01-22", "S", "0:33", 143],
+  ["sCR8Lu5Upkg", "Crave Phone Cases Review: Clean Look, Real Protection?", "2026-01-22", "L", "9:39", 27],
+  ["K_ggjOvpeh8", "How to Install Pi-hole on CasaOS (Network-Wide Ad Blocking)", "2026-01-22", "L", "10:08", 9465],
+  ["yFfS5zkqd8w", "Hohem iSteady V3 Ultra Review – AI Tracking, Stabilization & Real-World Testing", "2026-01-15", "L", "12:06", 39],
+  ["qfAgz8wFiuk", "CMF Headphone Pro Review The Best Budget ANC Headphones Right Now?", "2026-01-15", "L", "13:11", 239],
+  ["HIrAwD04euI", "Vocaster One Studio Bundle Mic Test (DM1)", "2026-01-09", "S", "0:39", 248],
+  ["kz0sVFIM3tM", "Best Starter Audio Kit? Vocaster Studio Bundle", "2026-01-09", "S", "0:38", 104],
+  ["taWwilBSb2E", "Unboxing the Vocaster One Studio Bundle Is It Worth It?", "2026-01-09", "S", "1:43", 345],
+  ["6Axjb26K6pM", "Everything Tech I Got for Christmas 2025", "2026-01-08", "L", "3:50", 20],
+  ["Dz0m22EDaoY", "Focusrite Vocaster One Studio Review – Honest Thoughts", "2026-01-08", "L", "12:11", 1879],
+  ["-UTwT_IMgvE", "Channel Update for December 2025", "2026-01-01", "L", "2:05", 13],
+  ["okpf5ngnQp0", "The M1 MacBook Pro Is 6 Years Old… Should You Still Buy One?", "2026-01-01", "L", "9:31", 2994],
+  ["ig5izur621Q", "Is the M1 iPad Pro Still Worth Buying?", "2026-01-01", "L", "5:59", 489],
+  ["e9yUzUol2Yc", "Welcome to Tech With TJ", "2025-12-23", "S", "0:32", 2010],
+  ["xz0rHph7j7E", "Simple 3D Print Upgrade | Spool Holder w/ Bearings", "2025-12-23", "S", "0:25", 156],
+  ["3h4s-n55JJ8", "Screen Accent Mod for Elegoo Centauri Carbon", "2025-12-23", "S", "0:28", 1521],
+  ["kb5lTXCquyo", "Useful 3D Print Upgrade | Centauri Carbon", "2025-12-23", "S", "0:30", 164],
+  ["lDkTnmsOITw", "3D Printed Door Handle for Elegoo Centauri Carbon", "2025-12-23", "S", "0:45", 800],
+  ["erIv9LVIVFE", "RGB Boom Arm?  FIFINE BM38", "2025-12-22", "S", "0:23", 852],
+  ["Kgs41b90iQM", "Budget Desk Mic Stand | FIFINE BS1", "2025-12-22", "S", "0:25", 264],
+  ["kj76_D9-P_0", "FIFINE BM88 Desk Boom Arm Setup", "2025-12-22", "S", "0:59", 205],
+  ["LtN33A5vXBM", "FIFINE BM66 Boom Arm Test", "2025-12-22", "S", "0:57", 394],
+  ["-mPgzUuM1VQ", "You Don’t Need an Expensive Camera to Start YouTube", "2025-12-22", "S", "0:57", 386],
+  ["27vAM_zxuSk", "Insta360 Link 2 Webcam", "2025-12-22", "S", "0:25", 666],
+  ["ckD6labE9kU", "This NEEWER 192 LED Panel Changed My Lighting", "2025-12-22", "S", "0:48", 247],
+  ["hDitz-VCgK0", "PHILIPS Fidelio X2HR headphones", "2025-12-22", "S", "1:02", 1663],
+  ["4Jy6kJBz4Vk", "Fifine Tank 3 Sound Test", "2025-12-22", "S", "0:24", 249],
+  ["0QllQXKHDxQ", "Everything You Need to Start YouTube", "2025-12-22", "L", "10:47", 67],
+  ["gJcL-U9l--A", "I Tested 4 FIFINE Mic Stands & Boom Arms — Don’t Buy the Wrong One", "2025-12-22", "L", "9:28", 190],
+  ["39KBmmAJ5Pk", "PC Builds, Homelabs & Real-World Tech Reviews", "2025-12-18", "L", "0:36", 345],
+  ["FOKAY7SxFrc", "Womier SK75 TMR/HE Review – Budget Hall Effect Keyboard Worth It?", "2025-12-16", "L", "12:50", 1019],
+  ["GpHO7DQBURE", "Budget Superlight King? Rapoo VT3PRO MAX Review", "2025-12-16", "L", "9:35", 39],
+  ["Yu6ELqH3TeM", "Top Tech Gifts Under $500 for Christmas 2025", "2025-12-04", "L", "10:31", 186],
+  ["bVe7I5IINr0", "Ultimate Christmas Tech Gift Guide Under $300", "2025-12-04", "L", "12:42", 130],
+  ["22ef8XpfYyw", "Best Tech Gifts Under $150 for Gamers & Creators", "2025-12-04", "L", "14:02", 176],
+  ["BmPqmKXVB_A", "Best Tech Gifts Under $50 for Christmas 2025", "2025-12-04", "L", "15:36", 89],
+  ["4t5OjcO0CNY", "FIFINE AM8 Review – Best Budget XLR/USB Mic?", "2025-12-02", "L", "7:47", 85],
+  ["DXjyhsS9HK8", "Unboxing the FIFINE AM8", "2025-12-02", "S", "0:47", 95],
+  ["KxvP8qXTK74", "FIFINE AM8 Mic Features You Should Know", "2025-12-02", "S", "1:33", 2068],
+  ["WkKxYnLT6EQ", "FIFINE Low-Profile Boom Arm Unboxing", "2025-12-02", "S", "1:03", 148],
+  ["rP8-6mumxzM", "Cyber Monday Tech Deals You Don’t Want to Miss", "2025-12-01", "L", "16:31", 56],
+  ["36FNu2x4QpY", "November 2025 Channel Update", "2025-12-01", "L", "3:08", 13],
+  ["9zrYtNUwr_c", "Black Friday Tech Deals You NEED To See (Part 2)", "2025-11-25", "L", "19:58", 139],
+  ["eta7wiZikL8", "FIFINE D6 Stream Controller – Full Review and Setup Guide", "2025-11-24", "L", "11:41", 600],
+  ["Yj0aXUGWX3A", "This Budget Wireless Mic Sounds Too Good", "2025-11-24", "L", "12:20", 23],
+  ["CNVjkVo84Zs", "The Best Amazon Tech Deals for Black Friday Week 2025 Part 1", "2025-11-20", "L", "24:48", 27],
+  ["eR94D0CaOow", "Turning a Raspberry Pi 5 Into a Home Server with CasaOS", "2025-11-18", "L", "11:05", 1139],
+  ["9PSqj8RzwKg", "Productive / Gaming Desk Gear You Need for Black Friday", "2025-11-18", "L", "7:59", 192],
+  ["V9ysmvoQDQM", "Stop Overpaying for Capture Cards Here Is a Better Option", "2025-11-11", "L", "5:04", 42],
+  ["jHTIBVbUwik", "iPhone 17 Pro Max Camera Zoom", "2025-11-10", "S", "1:00", 137],
+  ["BNrmBluCnS4", "FIFINE M9 Wireless Mic Outdoor Sound Test", "2025-11-06", "S", "1:17", 136],
+  ["5ABEA_w577E", "FIFINE M9 Wireless Mic Unboxing – Budget Creator Mic First Look", "2025-11-06", "S", "1:34", 215],
+  ["CJLe9uVBtys", "FIFINE M9 Wireless Microphone Review – Is It Worth It?", "2025-11-06", "L", "9:32", 57],
+  ["r1KR4OrJZTg", "iPhone 17 Pro Max Unboxing – First Look at Apple’s New Flagship", "2025-11-05", "S", "0:55", 202],
+  ["FpAhHYIp9BY", "iPhone 17 Pro Max First Impressions – Why I Upgraded", "2025-11-05", "L", "11:39", 62],
+  ["A3b3fTl2cNE", "FIFINE V3 Capture Card Unboxing in 60 Seconds", "2025-11-02", "S", "0:51", 124],
+  ["scpq999PHSE", "Amazfit Active 2 Is Way Better Than I Expected!", "2025-10-29", "L", "10:23", 4130],
+  ["2sM4OBNph68", "Elegoo Centauri Carbon Long-Term Review (200+ Hours of Real Use)", "2025-10-27", "L", "11:10", 5012],
+  ["6UaPeArM24w", "Channel Update for October 2025", "2025-10-27", "L", "3:52", 24],
+  ["ts3Mr_bfadU", "FIFINE H6 vs H9 vs H13 | Best Budget Gaming Headset Comparison", "2025-10-23", "L", "13:27", 1694],
+  ["QweSMhvufFI", "Amazon Prime Day 2025 Tech Haul", "2025-10-16", "L", "5:16", 194],
+  ["gBA2VuBnxj4", "My 3D Printing Station Is Finally Complete", "2025-10-09", "L", "7:29", 217],
+  ["YslDQIF6500", "Amazon Prime Day 2025 Tech Deals You Don't Want to Miss (Part 2)", "2025-10-08", "L", "22:31", 11],
+  ["qPShYXDFRC8", "Amazon Prime Day 2025 Tech Deals You Don’t Want to Miss (Part 1)", "2025-10-07", "L", "23:21", 56],
+  ["xl9OFu_jHr0", "Unboxing the FIFINE H6 Gaming Headset", "2025-10-02", "S", "0:55", 159],
+  ["LEUacOk3jcw", "Unboxing the FIFINE H9 Gaming Headset", "2025-10-02", "S", "1:01", 198],
+  ["n1tKHKWsKxc", "Unboxing the FIFINE H13 RGB Gaming Headset", "2025-10-02", "S", "1:33", 321],
+  ["AVUTeMKJ58U", "Channel Update for September 2025", "2025-09-29", "L", "4:04", 7],
+  ["iWbyuL5bHn4", "This Router Made My Internet Crazy Fast!", "2025-09-25", "S", "0:42", 277],
+  ["TVDyTLWus9M", "Flint 2 Router Review – CRAZY Fast WiFi 6 + Dual 2.5GbE Ports!", "2025-09-25", "L", "11:10", 2958],
+  ["4BGvjImOJUs", "Budget Audio Setup Under $120 | FIFINE SC3 + Tank3", "2025-09-18", "S", "0:42", 146],
+  ["2527zzUKgGI", "My FIFINE Audio Setup for Streaming & Recording (SC3 + Tank3)", "2025-09-18", "L", "9:32", 205],
+  ["FLRtBLW4Dhg", "NICGIGA 6-Port 10GbE Switch Review | Budget 10G Networking", "2025-09-10", "L", "7:31", 3108],
+  ["sDoDvSM3Xck", "How I Built My 10 Gig Network for Cheap!", "2025-09-10", "L", "14:40", 1987],
+  ["XLCLgMu4wK8", "First look at the new Insta360 Link 2 #webcam #unboxing #tech", "2025-09-04", "S", "1:01", 141],
+  ["0JKeVCUdhq8", "Best Webcam of 2025? Insta360 Link 2 Review", "2025-09-04", "L", "13:00", 86],
+  ["Nmg3zye6vy4", "This Retro Case Hides a Modern Gaming Beast", "2025-08-28", "S", "0:33", 278],
+  ["JX3hK0uiogg", "This PC Looks Retro but It’s a 4K Gaming Monster", "2025-08-28", "L", "8:01", 504],
+  ["IP1dLmaD_js", "3D Printed 12U Rack Build", "2025-08-21", "S", "0:21", 988],
+  ["VQ_f27Hn7R8", "DIY 3D Printed Server Rack for My Homelab", "2025-08-21", "L", "8:55", 726],
+  ["9XH4XGHkHd0", "Top 5 Accessories for the Elegoo Centauri Carbon (+ Bonus!)", "2025-08-19", "S", "1:14", 403],
+  ["NajfR4aYAsA", "Elegoo Centauri Carbon Review", "2025-08-18", "S", "1:01", 306],
+  ["yVfPHcf9EiU", "Desk Setup Tour 2025", "2025-08-18", "S", "0:56", 64],
+  ["HI5CLC6p7Ak", "Top 10 tips for your new gaming pc", "2025-08-18", "S", "0:56", 65],
+  ["DazNgsexaC8", "Top 5 Accessories for the Elegoo Centauri Carbon (+ Bonus!)", "2025-08-14", "L", "6:52", 6506],
+  ["XJxUJiKzNo0", "Elegoo Centauri Carbon Review – Real-World Experience After Weeks of Use", "2025-08-07", "L", "6:05", 2028],
+  ["MAdSgKIOuAI", "My Functional Gaming + Work Desk Setup (2025 Tour)", "2025-07-28", "L", "8:53", 62],
+  ["V-OUpNpm0LY", "You Just Bought a Gaming PC: Now Do THIS!", "2025-07-23", "L", "7:05", 42]
+];
+
 /* ============ EDIT THIS SECTION TO ADD CONTENT ============
    To add a video + blog post: copy one block in POSTS, paste it at the TOP,
    and change the fields. "video" is the part after v= in the YouTube link
@@ -217,7 +425,7 @@ footer a.fl:hover{color:var(--acc)}
    **bold**, and [links](https://example.com). Date format: "December 18, 2026". */
 const SITE = {
   name: "Tech With TJ",
-  tagline: "Cybersecurity, homelabs, and IT support, explained step by step.",
+  tagline: "PC builds, homelab gear, desk setups, and honest reviews of the tools I actually use.",
   channelUrl: "https://www.youtube.com/@tech_with_tj",
   email: "techwithtj1@gmail.com"
 };
@@ -243,52 +451,16 @@ const SPONSOR = {
   ]
 };
 
-const POSTS = [
+/* Optional written guides. Your videos come from videos.js; add a post here only when
+   you want a written walkthrough. Set "video" to a video ID from videos.js and that
+   video's page links to the guide. Example block (copy, uncomment, edit):
   {
-    slug: "welcome-to-the-site",
-    title: "Welcome to the Tech With TJ site",
-    date: "December 18, 2026",
-    video: "",
-    tags: ["Announcement"],
-    summary: "Where every video gets a full written walkthrough you can follow along with.",
-    body: `Sample post: replace or delete me!
-
-## What this site is
-Every video I make gets a blog post here with the steps, commands, and links, so you don't have to keep pausing the video.
-
-## How to add your own
-- Open \`index.html\` and find the \`POSTS\` list
-- Copy a post block, paste it at the top, and change the text
-- Put your YouTube video ID in \`video\`
-
-\`\`\`
-video: "dQw4w9WgXcQ"
-\`\`\`
-
-Save, upload, done.`
+    slug: "my-guide", title: "My guide", date: "December 18, 2026", video: "VIDEO_ID",
+    tags: ["Homelab"], summary: "One-line summary.",
+    body: `## Heading\nText, - bullets, \`code\`, **bold**, [links](https://example.com)`
   },
-  {
-    slug: "example-homelab-walkthrough",
-    title: "Example: Setting up a homelab service",
-    date: "December 17, 2026",
-    video: "",
-    tags: ["Homelab", "Tutorial"],
-    summary: "A template for a step-by-step tutorial post. Swap in your real project.",
-    body: `Sample post: replace me with a real tutorial.
-
-## Before you start
-- What you need
-- How long it takes
-
-## Steps
-1. First step
-2. Second step
-3. Third step
-
-## My thoughts
-Finish each post with your own take. That's what makes it yours.`
-  }
-];
+*/
+const POSTS = [];
 /* ============ END EDIT SECTION ============ */
 
 const $app = document.getElementById('app');
@@ -333,71 +505,117 @@ const ic = {
   shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   server:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
   wrench:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+  pc:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg>',
+  desk:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 20h8M12 15v5"/></svg>',
   yt:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'
 };
 
-function cardHTML(p, i=0){
-  const img = p.video ? `<img class="yt" src="${ytThumb(p.video)}" alt="" loading="lazy" onerror="this.remove()">` : '<img class="mark" src="assets/logo.webp" alt="">';
+const fmtDate = d => new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtViews = n => n>=10000 ? (n/1000).toFixed(0)+'K' : n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,'')+'K' : String(n);
+const V = VIDEOS.map(([id,title,date,type,dur,views]) => ({id,title,date,short:type==='S',dur,views}));
+const LONG = V.filter(v=>!v.short), SHORTS = V.filter(v=>v.short);
+const totalViews = V.reduce((a,v)=>a+v.views,0);
+
+function videoCard(v, i=0){
+  return `<a class="card rise" style="animation-delay:${Math.min(i,8)*55}ms" href="#video-${esc(v.id)}">
+    <div class="thumb"><img class="yt" src="${ytThumb(v.id)}" alt="" loading="lazy" onerror="this.remove()">
+      <span class="play">${playIcon}</span>
+      ${v.short?'<span class="badge short">Short</span>':''}<span class="badge dur">${esc(v.dur)}</span></div>
+    <div class="body"><h3>${esc(v.title)}</h3><div class="meta">${fmtDate(v.date)} · ${fmtViews(v.views)} views</div></div></a>`;
+}
+function postCard(p, i=0){
   return `<a class="card rise" style="animation-delay:${i*70}ms" href="#post-${esc(p.slug)}">
-    <div class="thumb">${img}<span class="play">${playIcon}</span></div>
+    <div class="thumb">${p.video?`<img class="yt" src="${ytThumb(p.video)}" alt="" loading="lazy" onerror="this.remove()">`:'<img class="mark" src="assets/logo.webp" alt="">'}<span class="badge short">Guide</span></div>
     <div class="body"><div class="meta">${esc(p.date)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
     ${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></a>`;
 }
 
 function home(){
-  const latest = POSTS.slice(0,3);
+  const latest = LONG.slice(0,3);
+  const popular = [...LONG].sort((a,b)=>b.views-a.views).slice(0,3);
   $app.innerHTML = `<div class="wrap">
     <section class="hero">
-      <div class="rise"><div class="eyebrow"><i></i>New videos + written guides</div>
-        <h1>Learn tech by <span>watching</span> and <span>reading</span>.</h1>
+      <div class="rise"><div class="eyebrow"><i></i>New videos every week</div>
+        <h1>Hands-on <span>tech</span>, honestly reviewed.</h1>
         <p>${esc(SITE.tagline)}</p>
         <a class="btn" href="${safeUrl(SITE.channelUrl)}" target="_blank" rel="noopener">${ic.yt} Subscribe on YouTube</a>
-        <a class="btn ghost" href="#videos">Browse all posts</a></div>
+        <a class="btn ghost" href="#videos">Browse all videos</a>
+        <div class="heroStats"><span><b>${V.length}</b> videos</span><span><b>${fmtViews(totalViews)}</b> views</span><span><b>${esc(SPONSOR.stats.subscribers)}</b> subscribers</span></div></div>
       <div class="hero-logo rise" style="animation-delay:120ms"><img src="assets/logo.webp" alt="Tech With TJ logo" width="720" height="720"></div>
     </section>
     <h2 class="sec">What I cover</h2>
     <div class="topics">
-      <div class="topic"><div class="ic">${ic.shield}</div><h3>Cybersecurity</h3><p>Concepts, certs, and hands-on practice, with no gatekeeping and no jargon.</p></div>
-      <div class="topic"><div class="ic">${ic.server}</div><h3>Homelabs</h3><p>Build, break, and rebuild your own servers and self-hosted services.</p></div>
-      <div class="topic"><div class="ic">${ic.wrench}</div><h3>IT support</h3><p>Real troubleshooting workflows from the help desk, step by step.</p></div>
+      <div class="topic"><div class="ic">${ic.pc}</div><h3>PC builds</h3><p>Cases, parts, and full builds, from picking components to cable management.</p></div>
+      <div class="topic"><div class="ic">${ic.server}</div><h3>Homelab gear</h3><p>NAS boxes, networking, and self-hosted setups I actually run.</p></div>
+      <div class="topic"><div class="ic">${ic.desk}</div><h3>Desk setups &amp; reviews</h3><p>Keyboards, mics, monitors, and the gear on my desk, reviewed honestly.</p></div>
     </div>
-    <h2 class="sec">Latest</h2><div class="grid">${latest.map(cardHTML).join('')}</div>
-    <div class="band"><h2>Never miss a walkthrough.</h2><p>New videos land on YouTube with the full written guide right here on the site.</p>
+    <h2 class="sec">Latest videos</h2><div class="grid">${latest.map(videoCard).join('')}</div>
+    <h2 class="sec">Most watched</h2><div class="grid">${popular.map(videoCard).join('')}</div>
+    <div class="band"><h2>Never miss an upload.</h2><p>New videos land on YouTube every week. Subscribe so you don't miss one.</p>
       <a class="btn" href="${safeUrl(SITE.channelUrl)}" target="_blank" rel="noopener">${ic.yt} Subscribe</a>
       <a class="btn ghost" href="#sponsorship">Partner with me</a></div>
   </div>`;
 }
 
 function videos(){
-  const tags = [...new Set(POSTS.flatMap(p=>p.tags||[]))];
-  $app.innerHTML = `<div class="wrap"><h2 class="sec">All videos &amp; posts</h2>
-    <div class="filters" id="f"><button class="on" data-t="">All</button>${tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-    <div class="grid" id="g"></div></div>`;
-  const g = document.getElementById('g');
-  const draw = t => { const l = POSTS.filter(p=>!t||(p.tags||[]).includes(t)); g.innerHTML = l.length ? l.map(cardHTML).join('') : '<div class="empty">Nothing here yet.</div>'; };
-  draw('');
+  let kind = 'all', q = '', shown = 24;
+  $app.innerHTML = `<div class="wrap"><h2 class="sec">All videos</h2>
+    ${POSTS.length ? `<h3 class="sub">Written guides</h3><div class="grid" style="margin-bottom:34px">${POSTS.map(postCard).join('')}</div><h3 class="sub">Videos</h3>` : ''}
+    <div class="toolbar"><div class="filters" id="f">
+      <button class="on" data-k="all">All <i>${V.length}</i></button><button data-k="long">Videos <i>${LONG.length}</i></button><button data-k="short">Shorts <i>${SHORTS.length}</i></button></div>
+      <input class="search" id="q" type="search" placeholder="Search videos…" aria-label="Search videos"></div>
+    <div class="grid" id="g"></div>
+    <div class="more"><span id="count" class="meta"></span><button class="btn ghost" id="more" type="button">Show more</button></div></div>`;
+  const g = document.getElementById('g'), more = document.getElementById('more'), count = document.getElementById('count');
+  const draw = () => {
+    const needle = q.trim().toLowerCase();
+    const list = V.filter(v => (kind==='all' || (kind==='short')===v.short) && (!needle || v.title.toLowerCase().includes(needle)));
+    g.innerHTML = list.length ? list.slice(0,shown).map((v,i)=>videoCard(v,i)).join('') : '<div class="empty">No videos match that search.</div>';
+    count.textContent = `Showing ${Math.min(shown,list.length)} of ${list.length}`;
+    more.style.display = list.length>shown ? '' : 'none';
+  };
+  draw();
   document.getElementById('f').addEventListener('click', e => {
-    const b = e.target.closest('button'); if(!b) return;
-    document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b)); draw(b.dataset.t);
+    const b = e.target.closest('button'); if(!b) return; kind = b.dataset.k; shown = 24;
+    document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b)); draw();
+  });
+  document.getElementById('q').addEventListener('input', e => { q = e.target.value; shown = 24; draw(); });
+  more.addEventListener('click', () => { shown += 24; draw(); });
+}
+
+function video(id){
+  const v = V.find(x=>x.id===id);
+  if(!v){ $app.innerHTML = '<div class="wrap"><div class="empty" style="margin-top:40px">Video not found. <a href="#videos">Back to all videos</a></div></div>'; return; }
+  const yt = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
+  const guide = POSTS.find(p=>p.video===v.id);
+  const same = V.filter(x=>x.short===v.short && x.id!==v.id);
+  const idx = V.findIndex(x=>x.id===v.id);
+  const related = same.sort((a,b)=>Math.abs(V.indexOf(a)-idx)-Math.abs(V.indexOf(b)-idx)).slice(0,3);
+  $app.innerHTML = `<div class="wrap"><article class="post rise">
+    <a class="back" href="#videos">← All videos</a>
+    <div class="meta" style="margin-top:20px">${fmtDate(v.date)} · ${esc(v.dur)} · ${fmtViews(v.views)} views${v.short?' · Short':''}</div>
+    <h1>${esc(v.title)}</h1>
+    <div class="player${v.short?' vertical':''}" id="pl"><div class="thumb"><img class="yt" src="${ytThumb(v.id)}" alt="" onerror="this.remove()"></div>
+      <button class="go" aria-label="Play video"><span class="play">${playIcon}</span></button></div>
+    <p><a class="btn" href="${yt}" target="_blank" rel="noopener">${ic.yt} Watch on YouTube</a>
+    ${guide?`<a class="btn ghost" href="#post-${esc(guide.slug)}">Read the written guide</a>`:''}
+    <a class="btn ghost" href="${safeUrl(SITE.channelUrl)}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></p></article>
+    <h2 class="sec">More like this</h2><div class="grid">${related.map(videoCard).join('')}</div></div>`;
+  const go = document.querySelector('#pl .go');
+  go.addEventListener('click', () => {
+    document.getElementById('pl').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(v.title)}"></iframe>`;
   });
 }
 
 function post(slug){
   const p = POSTS.find(x=>x.slug===slug);
-  if(!p){ $app.innerHTML = '<div class="wrap"><div class="empty" style="margin-top:40px">Post not found. <a href="#videos">Back to all posts</a></div></div>'; return; }
-  const yt = p.video ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.video)}` : '';
-  const player = p.video ? `<div class="player" id="pl"><div class="thumb"><img class="yt" src="${ytThumb(p.video)}" alt="" onerror="this.remove()"></div>
-      <button class="go" aria-label="Play video"><span class="play">${playIcon}</span></button>
-      <a class="watch" href="${yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>` : '';
+  if(!p){ $app.innerHTML = '<div class="wrap"><div class="empty" style="margin-top:40px">Post not found. <a href="#videos">Back to all videos</a></div></div>'; return; }
+  const vid = p.video ? `<p><a class="btn" href="#video-${esc(p.video)}">${ic.yt} Watch the video</a></p>` : '';
   $app.innerHTML = `<div class="wrap"><article class="post rise">
-    <a class="back" href="#videos">← All posts</a>
+    <a class="back" href="#videos">← All videos</a>
     <div class="meta" style="margin-top:20px">${esc(p.date)} ${(p.tags||[]).map(t=>`· ${esc(t)}`).join(' ')}</div>
-    <h1>${esc(p.title)}</h1>${player}
+    <h1>${esc(p.title)}</h1>${vid}
     <div class="prose">${md(p.body)}</div></article></div>`;
-  const go = document.querySelector('#pl .go');
-  if(go) go.addEventListener('click', () => {
-    document.getElementById('pl').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.video)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe>`;
-  });
 }
 
 function about(){
@@ -458,6 +676,7 @@ function route(){
   window.scrollTo(0,0);
   let r = 'home';
   if(h.startsWith('post-')){ post(h.slice(5)); r = 'videos'; }
+  else if(h.startsWith('video-')){ video(h.slice(6)); r = 'videos'; }
   else if(h==='videos'){ videos(); r = 'videos'; }
   else if(h==='about'){ about(); r = 'about'; }
   else if(h==='sponsorship'){ sponsorship(); r = 'sponsorship'; }
