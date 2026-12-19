@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="no-anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta id="m-desc" name="description" content="{{DESC}}">
+<meta id="m-robots" name="robots" content="{{ROBOTS}}">
+<link id="m-canon" rel="canonical" href="{{URL}}">
+<meta name="theme-color" content="#050709">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Tech With TJ">
+<meta id="og-title" property="og:title" content="{{TITLE}}">
+<meta id="og-desc" property="og:description" content="{{DESC}}">
+<meta id="og-url" property="og:url" content="{{URL}}">
+<meta id="og-type" property="og:type" content="{{OGTYPE}}">
+<meta id="og-image" property="og:image" content="{{IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta id="tw-image" name="twitter:image" content="{{IMAGE}}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preload" as="image" href="/assets/logo.webp" type="image/webp">
+<link rel="stylesheet" href="/site.css?v={{VER}}">
+<script id="ld" type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Tech With TJ home"><img src="/assets/logo.webp" alt="" width="36" height="36"><span>tech<b>with</b>tj_</span></a>
+  <nav id="nav" aria-label="Main">{{NAV}}</nav>
+</div></header>
+
+<main id="app">{{BODY}}</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo.webp" alt="" width="36" height="36"><span>tech<b>with</b>tj_</span></a>
+  <div>© <span id="yr">{{YEAR}}</span> Tech With TJ<a class="fl" href="/sponsorship/">Sponsorship</a><a class="fl" href="/contact/">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/app.js?v={{VER}}"></script>
+</body>
+</html>
