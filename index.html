@@ -142,6 +142,7 @@ a.card:hover .play{transform:scale(1.1)}
 
 .about{display:grid;grid-template-columns:1fr;gap:14px;max-width:700px}
 .about p{margin:0;font-size:18px}
+.about-h{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.025em}
 .about-top{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;margin-top:8px}
 .about-top img{width:100%;border-radius:24px;box-shadow:0 0 50px rgba(56,182,255,.3);-webkit-mask-image:radial-gradient(closest-side,#000 85%,transparent);mask-image:radial-gradient(closest-side,#000 85%,transparent)}
 @media (max-width:640px){.about-top{grid-template-columns:1fr}.about-top img{width:150px}}
@@ -402,9 +403,9 @@ function post(slug){
 function about(){
   $app.innerHTML = `<div class="wrap rise"><h2 class="sec">About</h2>
     <div class="about-top"><img src="assets/logo.webp" alt="Tech With TJ logo"><div class="about prose">
-    <p>Hey, I'm TJ. I'm a cybersecurity student at Austin Community College and I make videos about cybersecurity, homelabs, and IT support.</p>
-    <p>I like breaking things down into clear steps, with no jargon, so you can follow along and build it yourself. Every video has a written post here with the details.</p>
-    <p>Currently studying toward a Bachelor's in cybersecurity and working in IT in the Austin, Texas area.</p></div></div></div>`;
+    <h1 class="about-h">Welcome to TechWithTJ</h1>
+    <p>I'm TJ, and this channel focuses on hands-on tech like PC builds, homelab gear, desk setups, and honest reviews of the tools I actually use.</p>
+    <p>If you enjoy seeing how tech fits into real setups, you're in the right place.</p></div></div></div>`;
 }
 
 function sponsorship(){
