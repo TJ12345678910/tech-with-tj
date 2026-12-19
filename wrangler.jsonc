@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tech-with-tj",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    // Serve this folder as-is. index.html is the site; no Worker script needed.
+    "directory": "./"
+  }
+}
